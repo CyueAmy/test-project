@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <!-- 球体发光渐变 -->
+    <radialGradient id="ballGlow" cx="35%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#E8D5F5" stop-opacity="0.9"/>
+      <stop offset="30%" stop-color="#9B59B6" stop-opacity="0.8"/>
+      <stop offset="70%" stop-color="#5B2C6F" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#2E0A4E" stop-opacity="1"/>
+    </radialGradient>
+    <!-- 高光 -->
+    <radialGradient id="highlight" cx="30%" cy="25%" r="25%">
+      <stop offset="0%" stop-color="white" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <!-- 底部光晕 -->
+    <radialGradient id="baseGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD700" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#FFD700" stop-opacity="0"/>
+    </radialGradient>
+    <!-- 星星滤镜 -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 底座光晕 -->
+  <ellipse cx="100" cy="155" rx="55" ry="12" fill="url(#baseGlow)"/>
+
+  <!-- 底座 -->
+  <ellipse cx="100" cy="150" rx="48" ry="10" fill="#3D1C5E" stroke="#FFD700" stroke-width="1.5" opacity="0.8"/>
+  <ellipse cx="100" cy="147" rx="45" ry="8" fill="#4A2370" stroke="#E8C547" stroke-width="0.8"/>
+  <ellipse cx="100" cy="144" rx="40" ry="6" fill="#5E337E"/>
+
+  <!-- 底座支架 -->
+  <path d="M 65 144 Q 70 125 75 110" stroke="#6C3483" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M 135 144 Q 130 125 125 110" stroke="#6C3483" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+  <!-- 水晶球主体 -->
+  <circle cx="100" cy="75" r="58" fill="url(#ballGlow)" stroke="#FFD700" stroke-width="1.5"/>
+
+  <!-- 球内神秘纹理 -->
+  <path d="M 65 55 Q 80 45 95 55" stroke="#D7BDE2" stroke-width="1" fill="none" opacity="0.4"/>
+  <path d="M 70 75 Q 90 65 110 75" stroke="#D7BDE2" stroke-width="1" fill="none" opacity="0.3"/>
+  <path d="M 75 95 Q 95 85 115 92" stroke="#D7BDE2" stroke-width="0.8" fill="none" opacity="0.3"/>
+
+  <!-- 球内小星星 -->
+  <g filter="url(#glow)" opacity="0.7">
+    <polygon points="85,55 87,61 93,61 88,65 90,71 85,67 80,71 82,65 77,61 83,61"
+             fill="#FFD700"/>
+    <polygon points="110,80 111,84 115,84 112,86 113,90 110,87 107,90 108,86 105,84 109,84"
+             fill="#FFD700" opacity="0.6"/>
+  </g>
+
+  <!-- 高光反射 -->
+  <circle cx="85" cy="55" r="25" fill="url(#highlight)"/>
+
+  <!-- 小球光点 -->
+  <circle cx="80" cy="50" r="6" fill="white" opacity="0.7"/>
+  <circle cx="92" cy="45" r="3" fill="white" opacity="0.4"/>
+</svg>

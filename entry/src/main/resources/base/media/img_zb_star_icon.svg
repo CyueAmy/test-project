@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <!-- 星星发光渐变 -->
+    <radialGradient id="starGlow" cx="50%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#FFF9C4"/>
+      <stop offset="40%" stop-color="#FFD700"/>
+      <stop offset="80%" stop-color="#FFA000"/>
+      <stop offset="100%" stop-color="#E65100"/>
+    </radialGradient>
+    <!-- 光晕滤镜 -->
+    <filter id="starFilter">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <!-- 大光晕 -->
+    <filter id="bigGlow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 背景光晕 -->
+  <circle cx="100" cy="100" r="45" fill="#FFD700" opacity="0.12" filter="url(#bigGlow)"/>
+
+  <!-- 主体五角星 -->
+  <g filter="url(#starFilter)">
+    <polygon points="100,20 118,68 170,68 128,100 145,152 100,122 55,152 72,100 30,68 82,68"
+             fill="url(#starGlow)" stroke="#E65100" stroke-width="1"/>
+  </g>
+
+  <!-- 星星内部高光 -->
+  <polygon points="100,40 113,72 148,72 120,94 132,128 100,108 68,128 80,94 52,72 87,72"
+           fill="white" opacity="0.2"/>
+
+  <!-- 中心亮点 -->
+  <circle cx="100" cy="78" r="12" fill="white" opacity="0.5"/>
+
+  <!-- 左上角小闪光 -->
+  <g opacity="0.6">
+    <line x1="40" y1="30" x2="40" y2="42" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/>
+    <line x1="34" y1="36" x2="46" y2="36" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- 右上角小闪光 -->
+  <g opacity="0.5">
+    <line x1="155" y1="36" x2="155" y2="48" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="149" y1="42" x2="161" y2="42" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- 右下角小闪光 -->
+  <g opacity="0.4">
+    <line x1="150" y1="152" x2="150" y2="160" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="146" y1="156" x2="154" y2="156" stroke="#FFD700" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- 左下角小星光 -->
+  <g opacity="0.5">
+    <polygon points="38,148 39,153 44,153 40,156 41,160 38,157 35,160 36,156 32,153 37,153"
+             fill="#FFD700"/>
+  </g>
+</svg>

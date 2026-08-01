@@ -1,0 +1,24 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "module description"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "description"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "label"
+    },
+    {
+      "name": "day01_name",
+      "value": "今天天气太热了，想学鸿蒙的心也很热"
+    },
+    {
+      "name": "day01_name2",
+      "value": "盗梦空间"
+    }
+  ]
+}
